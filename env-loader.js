@@ -3,18 +3,10 @@
  *
  * Loads `.env` into `process.env` with Node's native `process.loadEnvFile()`,
  * replacing the `dotenv` package. Import it as a side effect before any module
- * that reads `process.env` at load time (for example `app.js`, which reads
- * `OPEN_API_CORS` and `SERVICES_ORIGINS` when it is evaluated).
+ * that reads `process.env` at load time.
  *
  * Imported first by `bin/tinyPen.js` and by `tokens.js`. ES modules evaluate
  * only once, so importing it from both places is safe.
- *
- * Behavior matches the previous `dotenv.config()` call:
- *   - Reads `.env` from `process.cwd()`, the same file `tokens.js` rewrites
- *     when it refreshes the RERUM access token.
- *   - Does not overwrite keys already in `process.env`, so PM2-injected env,
- *     CI secrets, and shell exports still take precedence.
- *   - Permissive: if `.env` is missing, logs a warning and continues.
  *
  * @module env-loader
  */
