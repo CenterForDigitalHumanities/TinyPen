@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout TinyPen
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Fetch upstream TinyNode seam baseline
         run: |

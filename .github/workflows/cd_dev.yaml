@@ -6,9 +6,9 @@ jobs:
   merge-branch:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@master
+      - uses: actions/checkout@v7
       - name: Merge with main
-        uses: devmasx/merge-branch@master
+        uses: devmasx/merge-branch@72e8c6f5b58b3debeecc5bfd438f46fe504bdf13 # master as of 2026-12-08 (1.4.0 lacks the message input)
         with:
           type: now
           from_branch: main
@@ -27,7 +27,7 @@ jobs:
           - vlcdhp02
     runs-on: ${{ matrix.machines }}
     steps:
-      - uses: actions/checkout@master
+      - uses: actions/checkout@v7
       - name: Deploy the app on the server
         run: |
           if [[ ! -e /srv/node/logs/tinypen.txt ]]; then
