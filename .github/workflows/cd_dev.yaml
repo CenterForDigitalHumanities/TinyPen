@@ -8,7 +8,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Merge with main
-        uses: devmasx/merge-branch@72e8c6f5b58b3debeecc5bfd438f46fe504bdf13 # master as of 2026-12-08 (1.4.0 lacks the message input)
+        # Last master commit before 72e8c6f (2026-12-07), which breaks with "Could not locate Gemfile". 1.4.0 lacks the message input.
+        uses: devmasx/merge-branch@dd60e3efede0524f24d3b0e08222634430dddbdf
         with:
           type: now
           from_branch: main
