@@ -1,5 +1,4 @@
-import dotenv from "dotenv"
-const storedEnv = dotenv.config()
+import "./env-loader.js"
 import fs from "node:fs/promises"
 import { parse, stringify } from "envfile"
 

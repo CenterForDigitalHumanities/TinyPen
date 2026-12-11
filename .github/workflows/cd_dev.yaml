@@ -6,9 +6,10 @@ jobs:
   merge-branch:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@master
+      - uses: actions/checkout@v7
       - name: Merge with main
-        uses: devmasx/merge-branch@master
+        # Last master commit before 72e8c6f (2026-12-07), which breaks with "Could not locate Gemfile". 1.4.0 lacks the message input.
+        uses: devmasx/merge-branch@dd60e3efede0524f24d3b0e08222634430dddbdf
         with:
           type: now
           from_branch: main
@@ -27,7 +28,7 @@ jobs:
           - vlcdhp02
     runs-on: ${{ matrix.machines }}
     steps:
-      - uses: actions/checkout@master
+      - uses: actions/checkout@v7
       - name: Deploy the app on the server
         run: |
           if [[ ! -e /srv/node/logs/tinypen.txt ]]; then

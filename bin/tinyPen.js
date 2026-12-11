@@ -4,8 +4,8 @@
  * Module dependencies.
  */
 
-import dotenv from "dotenv"
-const storedEnv = dotenv.config()
+// Load .env before app.js is evaluated; it reads process.env at import time.
+import "../env-loader.js"
 import app from "../app.js"
 import debug from 'debug'
 debug('TinyPEN:server')

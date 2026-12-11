@@ -12,7 +12,7 @@ jobs:
           - vlcdhprdp01
     runs-on: ${{ matrix.machines }}
     steps:
-      - uses: actions/checkout@master
+      - uses: actions/checkout@v7
       - name: Deploy the app on the server
         run: |
           if [[ ! -e /srv/node/logs/tinypen.txt ]]; then

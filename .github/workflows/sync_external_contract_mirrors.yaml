@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout TinyPen
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Fetch upstream TinyNode seam baseline
         run: |
@@ -35,7 +35,7 @@ jobs:
 
       - name: Create sync pull request
         if: steps.sync.outputs.changed == 'true'
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           commit-message: "chore(openapi): sync TinyNode external contract mirror"
           branch: automation/sync-tinynode-external-contract
